@@ -10,11 +10,18 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-        http.csrf(csrf -> csrf.disable())
-            .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/auth/**").permitAll()
-                .anyRequest().authenticated());
+    	 http
+         .csrf(csrf -> csrf.disable())
+         .authorizeHttpRequests(auth -> auth
+             .requestMatchers("/api/auth/**").permitAll() // Allow auth endpoints
+             .anyRequest().authenticated()
+         )
+         .formLogin(form -> form.disable()) // Disable form login
+         .httpBasic(basic -> basic.disable()) // Disable basic auth
+         .logout(logout -> logout.disable()) // Disable logout handling
+         .securityContext(securityContext -> securityContext.disable()) // Disable context auto-load
+         .sessionManagement(session -> session.disable()); // Stateless (JWT only)
 
-        return http.build();
+     return http.build();
     }
 }
